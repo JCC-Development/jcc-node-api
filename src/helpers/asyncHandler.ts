@@ -1,0 +1,14 @@
+import type { NextFunction, Request, RequestHandler, Response } from 'express';
+
+type AsyncController = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => Promise<void>;
+
+const asyncHandler = (handler: AsyncController): RequestHandler =>
+  (req, res, next): void => {
+    void handler(req, res, next).catch(next);
+  };
+
+export default asyncHandler;
